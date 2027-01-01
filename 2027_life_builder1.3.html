@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f32">
+<title>2027 Life Builder — Personal Dashboard</title>
+<style>
+:root{--green:#173f32;--mint:#e8f2eb;--bg:#f5f7f5;--ink:#1d2923;--muted:#65736b;--line:#dfe7e1;--white:#fff;--gold:#d7a64a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:var(--green);color:white;padding:24px 18px 20px}header .wrap,main{max-width:980px;margin:auto}h1{margin:0;font-size:25px}header p{margin:7px 0 0;color:#d6e7da}.tag{display:inline-block;margin-top:12px;border:1px solid #769985;border-radius:30px;padding:5px 10px;font-size:12px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px max(14px,calc((100vw - 980px)/2));background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:22px;font-weight:600}nav button.active{background:var(--green);color:white;border-color:var(--green)}
+main{padding:18px 14px 48px}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}.card h2,.card h3{margin:0 0 12px}.card h2{font-size:18px}.card h3{font-size:15px}.muted{color:var(--muted);font-size:13px}.big{font-size:30px;font-weight:800;color:var(--green)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.bar{height:9px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:9px 0}.bar span{display:block;height:100%;background:#399466;border-radius:20px;width:0}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 5px}input,textarea,select{width:100%;padding:11px;border:1px solid #d6dfd8;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}textarea{min-height:70px;resize:vertical}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;align-items:center;gap:9px;background:#f8faf8;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}.check input{width:18px;height:18px;accent-color:var(--green);flex-shrink:0}
+button.primary{background:var(--green);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:700;margin-top:10px}button.secondary{background:#edf3ee;color:var(--green);border:1px solid #d5e3d8;border-radius:10px;padding:10px 13px;font-weight:650;margin:5px 5px 0 0}.actions{display:flex;flex-wrap:wrap;gap:5px}.hint{background:#fff8e9;border:1px solid #f0dfb8;border-radius:12px;padding:12px;font-size:13px}.stat{font-size:12px;color:var(--muted)}.list{padding-left:20px;margin:7px 0}.list li{margin:6px 0}.entry{border-top:1px solid var(--line);padding:9px 0;font-size:13px}.entry:first-of-type{border:0}.empty{color:var(--muted);font-size:13px;padding:10px 0}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.checks{grid-template-columns:1fr}header{padding-top:20px}.big{font-size:26px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>2027 Life Builder</h1><p>तुम्हारी आर्थिक प्रगति, सेहत, साधना और आत्म-विकास — एक जगह।</p><span class="tag">DISCIPLINE · GROWTH · AWARENESS</span></div></header>
+<nav id="nav">
+<button class="active" data-page="home">Overview</button><button data-page="daily">Daily Habits</button><button data-page="money">Finance</button><button data-page="health">Health</button><button data-page="spirit">Sadhana</button><button data-page="review">Review</button>
+</nav>
+<main>
+<section class="page active" id="home">
+<div class="card"><div class="row"><div><div class="muted">आज की तारीख</div><strong id="today"></strong></div><div class="stat">डेटा इसी ब्राउज़र में सेव होगा</div></div></div>
+<div class="grid">
+<div class="card"><div class="muted">आज की आदतें</div><div class="big" id="habitPct">0%</div><div class="bar"><span id="habitBar"></span></div><div class="stat" id="habitCount">0 / 8 पूरी</div></div>
+<div class="card"><div class="muted">इस महीने की बचत</div><div class="big" id="savingTotal">₹0</div><div class="stat">दर्ज की गई आय और खर्च से</div></div>
+<div class="card"><div class="muted">आत्म-मूल्यांकन</div><div class="big" id="evalCount">0</div><div class="stat">दर्ज किए गए दिनों का रिकॉर्ड</div></div>
+<div class="card"><div class="muted">वर्कआउट सेशन</div><div class="big" id="workoutCount">0</div><div class="stat">दर्ज किए गए सेशन</div></div>
+</div>
+<div class="card"><h2>इस सप्ताह का फोकस</h2><ol class="list"><li>वर्तमान कमाई और खर्च का हिसाब रखो।</li><li>अपने विचारों, भावनाओं और प्रतिक्रियाओं को जागरूकता से देखो।</li><li>शरीर और साधना के लिए रोज समय निकालो।</li></ol></div>
+<div class="hint">शुरुआत छोटी रखो। हर दिन पूरा डेटा भरना जरूरी नहीं — ईमानदारी से जो हुआ वही दर्ज करो।</div>
+</section>
+<section class="page" id="daily"><div class="card"><h2>Daily Habit Tracker</h2><label>तारीख</label><input type="date" id="habitDate"><div class="checks" id="habitChecks"></div><label>आज की उपलब्धि / सीख</label><textarea id="dailyNote" placeholder="आज मैंने क्या अच्छा किया?"></textarea><button class="primary" id="saveDaily">आज का रिकॉर्ड सेव करें</button><div id="dailyMsg" class="muted"></div></div><div class="card"><h3>आज का रिकॉर्ड</h3><div id="dailySummary" class="empty">अभी कोई रिकॉर्ड नहीं।</div></div></section>
+<section class="page" id="money"><div class="card"><h2>Personal Finance</h2><label>तारीख</label><input type="date" id="moneyDate"><label>प्रकार</label><select id="moneyType"><option value="income">आय (Income)</option><option value="expense">खर्च (Expense)</option><option value="saving">बचत (Saving)</option></select><label>राशि (₹)</label><input type="number" id="moneyAmount" min="0" placeholder="जैसे 1500"><label>विवरण</label><input id="moneyDesc" placeholder="सैलरी, किराना, यात्रा..."><button class="primary" id="addMoney">रिकॉर्ड जोड़ें</button></div><div class="grid"><div class="card"><div class="muted">कुल आय</div><div class="big" id="incomeSum">₹0</div></div><div class="card"><div class="muted">कुल खर्च</div><div class="big" id="expenseSum">₹0</div></div><div class="card"><div class="muted">बचत दर्ज</div><div class="big" id="savingSum">₹0</div></div><div class="card"><div class="muted">आय − खर्च</div><div class="big" id="balanceSum">₹0</div></div></div><div class="card"><h3>लेन-देन</h3><div id="moneyList" class="empty">अभी कोई लेन-देन नहीं।</div></div></section>
+
+<section class="page" id="health"><div class="card"><h2>Health Tracker</h2><label>तारीख</label><input type="date" id="healthDate"><label>वर्कआउट किया?</label><select id="workout"><option value="yes">हाँ</option><option value="no">नहीं</option></select><label>वर्कआउट अवधि (मिनट)</label><input type="number" id="workoutMin" min="0" placeholder="30"><label>नींद (घंटे)</label><input type="number" id="sleep" min="0" max="24" step=".5" placeholder="7.5"><label>वजन (kg, वैकल्पिक)</label><input type="number" id="weight" min="0" step=".1" placeholder="65"><label>भोजन / ऊर्जा पर नोट</label><textarea id="healthNote" placeholder="आज का भोजन और ऊर्जा कैसी रही?"></textarea><button class="primary" id="addHealth">Health रिकॉर्ड सेव करें</button></div><div class="card"><h3>Health Log</h3><div id="healthList" class="empty">अभी कोई रिकॉर्ड नहीं।</div></div></section>
+<section class="page" id="spirit"><div class="card"><h2>Spiritual Tracker</h2><label>तारीख</label><input type="date" id="spiritDate"><label>साधना / ध्यान (मिनट)</label><input type="number" id="meditation" min="0" placeholder="20"><label>आज की जागरूकता कैसी रही?</label><select id="awareness"><option>अच्छी</option><option>सामान्य</option><option>कम</option></select><label>आत्मनिरीक्षण</label><textarea id="spiritNote" placeholder="आज मैंने अपने व्यवहार या मन में क्या देखा?"></textarea><button class="primary" id="addSpirit">साधना रिकॉर्ड सेव करें</button></div><div class="card"><h3>Spiritual Log</h3><div id="spiritList" class="empty">अभी कोई रिकॉर्ड नहीं।</div></div>
+<div class="card"><h2>Isha Self-Evaluation · दैनिक आत्मनिरीक्षण</h2><p class="muted">इन प्रश्नों का उद्देश्य खुद को अंक देना नहीं, बल्कि अपने भीतर हो रहे बदलाव को ईमानदारी से देखना है। रोज़ सभी प्रश्न भरना ज़रूरी नहीं।</p><label>तारीख</label><input type="date" id="evalDate">
+<div id="evalQuestions"></div>
+<label>आज की सबसे महत्वपूर्ण सीख</label><textarea id="evalNote" placeholder="आज मैंने अपने बारे में क्या देखा?"></textarea>
+<button class="primary" id="saveEval">आज का आत्म-मूल्यांकन सेव करें</button><div id="evalMsg" class="muted"></div></div>
+<div class="card"><h3>आत्म-मूल्यांकन इतिहास</h3><div id="evalList" class="empty">अभी कोई रिकॉर्ड नहीं।</div></div>
+<div class="hint">रेटिंग का अर्थ: 1 = आज कठिन रहा · 2 = थोड़ा · 3 = सामान्य · 4 = अच्छा · 5 = सहज/बेहतर। यह केवल आत्मनिरीक्षण का निजी पैमाना है, आध्यात्मिक उपलब्धि का माप नहीं।</div>
+</section>
+<section class="page" id="review"><div class="card"><h2>Weekly / Monthly Review</h2><label>समीक्षा अवधि</label><select id="reviewPeriod"><option>इस सप्ताह</option><option>इस महीने</option></select><label>सबसे अच्छी उपलब्धि</label><textarea id="reviewWin"></textarea><label>क्या सुधारना है?</label><textarea id="reviewImprove"></textarea><label>अगले सप्ताह / महीने का मुख्य लक्ष्य</label><textarea id="reviewGoal"></textarea><button class="primary" id="saveReview">Review सेव करें</button></div><div class="card"><h3>Saved Reviews</h3><div id="reviewList" class="empty">अभी कोई review नहीं।</div></div><div class="card"><h3>Backup और डेटा</h3><p class="muted">तुम्हारा डेटा इसी डिवाइस और ब्राउज़र में रहता है। समय-समय पर JSON बैकअप डाउनलोड कर लो।</p><div class="actions"><button class="secondary" id="export">Backup डाउनलोड</button><button class="secondary" id="csv">Finance CSV डाउनलोड</button><button class="secondary" id="importBtn">Backup Import</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><p class="muted">ब्राउज़र का डेटा साफ करने या डिवाइस बदलने पर बैकअप के बिना रिकॉर्ड खो सकते हैं।</p></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), today=new Date().toISOString().slice(0,10);
+const KEY='lifeBuilder2027_v1';let data=JSON.parse(localStorage.getItem(KEY)||'{"daily":{},"money":[],"health":[],"spirit":[],"selfeval":[],"reviews":[]}');delete data.biz;data.selfeval=data.selfeval||[];data.health=data.health||[];data.spirit=data.spirit||[];data.reviews=data.reviews||[];
+const habits=['समय पर उठा','Inner Engineering / निर्धारित साधना','आसन / सूर्य क्रिया या शरीर की गतिविधि','सचेत होकर भोजन किया','गुस्से/चिड़चिड़ेपन को जागरूकता से देखा','निर्देशों के प्रति खुलापन रखा','काम के दौरान एकाग्र रहा','दिन का आत्मनिरीक्षण किया'];
+const evalQs=[
+['ie','Inner Engineering Crash Course','आज कितनी बार किया?','count'],
+['sadhana','साधना और शरीर','क्या मैं अधिक देर तक सहजता से स्थिर बैठ पाया? शरीर में लचीलापन, मजबूती और स्थिरता कैसी रही?','rating'],
+['asana','आसन / सूर्य क्रिया','आज आसन या सूर्य क्रिया के दौरान अनुभव कैसा रहा?','rating'],
+['food','सचेत भोजन','क्या मैं आज अधिक जागरूकता से भोजन कर रहा था?','rating'],
+['anger','भावनाएँ और प्रतिक्रिया','आज कितनी बार गुस्सा, अधीरता, चिड़चिड़ापन या खीझ हुई?','count'],
+['ownership','जिम्मेदारी और जागरूकता','जब मैं परेशान हुआ, कितनी बार देखा कि मेरा अनुभव मेरी प्रतिक्रिया से बन रहा है?','rating'],
+['willing','इच्छाशक्ति / खुलापन','निर्देश मिलने पर मेरी पहली भावना क्या थी? क्या मैं अधिक willing हो रहा हूँ?','rating'],
+['friction','आंतरिक घर्षण','क्या आज likes/dislikes और आंतरिक विरोध कम महसूस हुआ?','rating'],
+['response','प्रतिक्रिया या उत्तर','क्या मैं परिस्थितियों और लोगों पर react करने के बजाय respond कर पाया?','rating'],
+['best','लोगों में अच्छाई देखना','क्या मैं आज लोगों में उनका अच्छा पक्ष देख पाया?','rating'],
+['joy','स्वाभाविक आनंद','क्या मेरे चेहरे पर सहज मुस्कान और आनंद था, परिस्थिति कैसी भी रही हो?','rating'],
+['energy','ऊर्जा और जीवंतता','क्या मेरा सिस्टम आज जीवंत और ऊर्जावान महसूस हुआ?','rating'],
+['wake','सुबह उठना','सुबह उठना आज कितना सहज रहा?','rating'],
+['focus','एकाग्रता','क्या मैं पूरे दिन अपने काम पर सहजता से ध्यान रख पाया?','rating'],
+['words','कम और स्पष्ट बोलना','क्या मैं कम शब्दों में स्पष्ट बात कर पाया?','rating'],
+['solution','समाधान का हिस्सा','आज कितनी बार मैं समस्या का हिस्सा बना और कितनी बार समाधान का?','text'],
+['authentic','ईमानदारी','अगर कोई मुझे नहीं देख रहा होता, तो क्या मैं आज भी वही करता? क्या बदलता?','text'],
+['balance','आंतरिक संतुलन','शरीर, मन और बाहरी परिस्थितियाँ जैसी भी थीं, क्या भीतर संतुलन और स्थिरता बनी रही?','rating']
+];
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function setDates(){['habitDate','moneyDate','healthDate','spiritDate','evalDate'].forEach(id=>$(id).value=today);$('today').textContent=new Date().toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'})}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function renderHabit(){let d=data.daily[$('habitDate').value]||{checks:[],note:''};$('habitChecks').innerHTML='';habits.forEach((h,i)=>{let l=document.createElement('label');l.className='check';let c=document.createElement('input');c.type='checkbox';c.checked=d.checks.includes(i);c.onchange=()=>{d.checks=c.checked?[...new Set([...d.checks,i])]:d.checks.filter(x=>x!==i);data.daily[$('habitDate').value]=d;save()};l.append(c,document.createTextNode(h));$('habitChecks').append(l)});$('dailyNote').value=d.note||'';$('dailySummary').innerHTML=d.checks.length?`${d.checks.length} / ${habits.length} आदतें पूरी<br>${esc(d.note||'कोई नोट नहीं')}`:'इस तारीख के लिए अभी कोई रिकॉर्ड नहीं।';}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addEntry(arr,obj){arr.unshift(obj);save()}
+$('habitDate').onchange=renderHabit;$('saveDaily').onclick=()=>{let d=data.daily[$('habitDate').value]||{checks:[],note:''};d.note=$('dailyNote').value;data.daily[$('habitDate').value]=d;save();$('dailyMsg').textContent='रिकॉर्ड सेव हो गया।'};
+$('addMoney').onclick=()=>{let amount=Number($('moneyAmount').value);if(!(amount>0))return alert('सही राशि दर्ज करें।');addEntry(data.money,{date:$('moneyDate').value,type:$('moneyType').value,amount,desc:$('moneyDesc').value});$('moneyAmount').value='';$('moneyDesc').value=''};
+
+function renderEvalForm(){let old=data.selfeval.find(x=>x.date===$('evalDate').value)||{answers:{}};let host=$('evalQuestions');host.innerHTML='';evalQs.forEach((q,i)=>{let wrap=document.createElement('div');wrap.className='entry';let title=document.createElement('b');title.textContent=(i+1)+'. '+q[1];let desc=document.createElement('div');desc.className='muted';desc.textContent=q[2];wrap.append(title,desc);let el;if(q[3]==='rating'){el=document.createElement('select');el.id='eq_'+q[0];el.innerHTML='<option value="">चुनें</option>'+[1,2,3,4,5].map(n=>`<option value="${n}">${n} — ${['','कठिन','थोड़ा','सामान्य','अच्छा','बहुत सहज'][n]}</option>`).join('')}else if(q[3]==='count'){el=document.createElement('input');el.type='number';el.min='0';el.step='1';el.placeholder='संख्या लिखें';el.id='eq_'+q[0]}else{el=document.createElement('textarea');el.placeholder='अपना अनुभव लिखें';el.id='eq_'+q[0]}el.value=old.answers[q[0]]??'';wrap.append(el);host.append(wrap)});$('evalNote').value=old.note||''}
+$('evalDate').onchange=renderEvalForm;
+$('saveEval').onclick=()=>{let answers={};evalQs.forEach(q=>answers[q[0]]=$('eq_'+q[0]).value);let rec={date:$('evalDate').value,answers,note:$('evalNote').value};let idx=data.selfeval.findIndex(x=>x.date===rec.date);if(idx>=0)data.selfeval[idx]=rec;else data.selfeval.unshift(rec);save();$('evalMsg').textContent='आत्म-मूल्यांकन सेव हो गया।';renderEvalForm()};
+$('addHealth').onclick=()=>{addEntry(data.health,{date:$('healthDate').value,workout:$('workout').value,min:$('workoutMin').value,sleep:$('sleep').value,weight:$('weight').value,note:$('healthNote').value});$('healthNote').value=''};
+$('addSpirit').onclick=()=>{addEntry(data.spirit,{date:$('spiritDate').value,min:$('meditation').value,awareness:$('awareness').value,note:$('spiritNote').value});$('spiritNote').value=''};
+$('saveReview').onclick=()=>{addEntry(data.reviews,{date:today,period:$('reviewPeriod').value,win:$('reviewWin').value,improve:$('reviewImprove').value,goal:$('reviewGoal').value});$('reviewWin').value=$('reviewImprove').value=$('reviewGoal').value=''};
+function list(id,arr,fn){$(id).innerHTML=arr.length?arr.slice(0,30).map(fn).join(''):'अभी कोई रिकॉर्ड नहीं।'}
+function render(){let d=data.daily[$('habitDate').value]||{checks:[]};let pct=Math.round(d.checks.length/8*100);$('habitPct').textContent=pct+'%';$('habitBar').style.width=pct+'%';$('habitCount').textContent=d.checks.length+' / 8 पूरी';
+let sums={income:0,expense:0,saving:0};data.money.forEach(x=>sums[x.type]=(sums[x.type]||0)+x.amount);$('incomeSum').textContent=money(sums.income);$('expenseSum').textContent=money(sums.expense);$('savingSum').textContent=money(sums.saving);$('balanceSum').textContent=money(sums.income-sums.expense);$('savingTotal').textContent=money(sums.saving);
+$('evalCount').textContent=data.selfeval.length;$('workoutCount').textContent=data.health.filter(x=>x.workout==='yes').length;
+list('moneyList',data.money,x=>`<div class="entry"><b>${esc(x.date)} · ${x.type==='income'?'आय':x.type==='expense'?'खर्च':'बचत'} · ${money(x.amount)}</b><br>${esc(x.desc)}</div>`);
+list('evalList',data.selfeval,x=>{let vals=Object.values(x.answers||{}).filter(v=>v!==''&&v!==null);let rated=vals.filter(v=>!isNaN(Number(v))).map(Number);let avg=rated.length?(rated.reduce((a,b)=>a+b,0)/rated.length).toFixed(1):'—';return `<div class="entry"><b>${esc(x.date)} · भरे गए उत्तर: ${vals.length}/${evalQs.length} · औसत रेटिंग: ${avg}/5</b><br>${esc(x.note||'कोई अतिरिक्त नोट नहीं')}</div>`});
+list('healthList',data.health,x=>`<div class="entry"><b>${esc(x.date)}</b> · वर्कआउट: ${x.workout==='yes'?'हाँ':'नहीं'} (${esc(x.min||0)} मिनट) · नींद: ${esc(x.sleep||'—')} घंटे · वजन: ${esc(x.weight||'—')} kg<br>${esc(x.note)}</div>`);
+list('spiritList',data.spirit,x=>`<div class="entry"><b>${esc(x.date)}</b> · साधना: ${esc(x.min||0)} मिनट · जागरूकता: ${esc(x.awareness)}<br>${esc(x.note)}</div>`);
+list('reviewList',data.reviews,x=>`<div class="entry"><b>${esc(x.date)} · ${esc(x.period)}</b><br>अच्छा: ${esc(x.win)}<br>सुधार: ${esc(x.improve)}<br>अगला लक्ष्य: ${esc(x.goal)}</div>`);
+}
+$('export').onclick=()=>download('life-builder-2027-backup.json',JSON.stringify(data,null,2),'application/json');
+$('csv').onclick=()=>{let rows=[['date','type','amount','description'],...data.money.map(x=>[x.date,x.type,x.amount,x.desc])];download('life-builder-finance.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!v.daily||!v.money)throw Error();if(confirm('मौजूदा डेटा को बैकअप से बदलें?')){data=v;save();renderHabit();alert('Backup import हो गया।')}}catch(err){alert('यह सही Life Builder backup नहीं है।')}};
+setDates();renderHabit();renderEvalForm();render();
+</script></body></html>
